@@ -9,7 +9,7 @@ from modules.nav import SideBarLinks
 
 st.set_page_config(layout='wide')
 
-SideBarLinks('admin')
+SideBarLinks()
 
 # Authentication check
 if 'authenticated' not in st.session_state:
@@ -37,7 +37,7 @@ if page == "System Health Dashboard":
 elif page == "API Health":
     st.switch_page('pages/12_API_Test.py')
 elif page == "Issue Tracker":
-    st.switch_page('pages/admin/issue_tracker.py')
+    st.switch_page('pages/issue_tracker.py')
 
 st.title("📊 System Health Dashboard")
 st.caption(f"Last refreshed: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")

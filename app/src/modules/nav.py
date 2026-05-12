@@ -1,6 +1,5 @@
-# Idea borrowed from https://github.com/fsmosca/sample-streamlit-authenticator
-
-# This file has function to add certain functionality to the left side bar of the app
+# Navigation module for ClubWorks application
+# Handles sidebar links based on authenticated user roles
 
 import streamlit as st
 
@@ -13,53 +12,45 @@ def HomeNav():
 def AboutPageNav():
     st.sidebar.page_link("pages/30_About.py", label="About", icon="🧠")
 
-#### ------------------------ Examples for Role of pol_strat_advisor ------------------------
-def PolStratAdvHomeNav():
-    st.sidebar.page_link(
-        "pages/00_Pol_Strat_Home.py", label="Political Strategist Home", icon="👤"
-    )
 
-
-def WorldBankVizNav():
-    st.sidebar.page_link(
-        "pages/01_World_Bank_Viz.py", label="World Bank Visualization", icon="🏦"
-    )
-
-
-def MapDemoNav():
-    st.sidebar.page_link("pages/02_Map_Demo.py", label="Map Demonstration", icon="🗺️")
-
-
-## ------------------------ Examples for Role of usaid_worker ------------------------
-def ApiTestNav():
-    st.sidebar.page_link("pages/12_API_Test.py", label="Test the API", icon="🛜")
-
-
-def PredictionNav():
-    st.sidebar.page_link(
-        "pages/11_PredictionV2.py", label="Regression Prediction", icon="📈"
-    )
-
-
-def ClassificationNav():
-    st.sidebar.page_link(
-        "pages/13_Classification.py", label="Classification Demo", icon="🌺"
-    )
-
-
-#### ------------------------ Club President Role ------------------------
-def clubmanagement02():
+#### ------------------------ Club President/Executive Role ------------------------
+def ClubPresidentNav():
     st.sidebar.page_link("pages/02_club_management.py", label="Club Management", icon="🖥️")
     st.sidebar.page_link("pages/02.1_create_event.py", label="Create Event", icon="🏢")
+    st.sidebar.page_link("pages/make_request.py", label="Make Request", icon="📝")
+
+
+#### ------------------------ Analyst Role ------------------------
+def AnalystNav():
+    st.sidebar.page_link("pages/07analysthome.py", label="Analyst Home", icon="📊")
+    st.sidebar.page_link("pages/07analyst.py", label="Club Search", icon="🔍")
+    st.sidebar.page_link("pages/07analystengagement.py", label="Engagement Tracker", icon="📈")
+
+
+#### ------------------------ Student Role ------------------------
+def StudentNav():
+    st.sidebar.page_link("pages/14_Student_Profile.py", label="My Profile", icon="👤")
+    st.sidebar.page_link("pages/01_Discover.py", label="Discover Clubs", icon="🔎")
+    st.sidebar.page_link("pages/04_Apply.py", label="Apply", icon="📝")
+    st.sidebar.page_link("pages/support_request.py", label="Support Request", icon="🆘")
+
+
+#### ------------------------ Coordinator/Admin Role ------------------------
+def CoordinatorNav():
+    st.sidebar.page_link("pages/admin_dashboard.py", label="Admin Dashboard", icon="⚙️")
+    st.sidebar.page_link("pages/system_health.py", label="System Health", icon="🩺")
+    st.sidebar.page_link("pages/12_API_Test.py", label="API Test", icon="🛜")
+    st.sidebar.page_link("pages/issue_tracker.py", label="Issue Tracker", icon="🐛")
 
 
 # --------------------------------Links Function -----------------------------------------------
 def SideBarLinks(show_home=True):
     """
-    This function handles adding links to the sidebar of the app based upon the logged-in user's role, which was put in the streamlit session_state object when logging in.
+    This function handles adding links to the sidebar of the app based upon the logged-in user's role,
+    which was put in the streamlit session_state object when logging in.
     """
 
-    # add a logo to the sidebar always
+    # Add a logo to the sidebar always
     st.sidebar.image("assets/logo.png", width=150)
 
     # If there is no logged in user, redirect to the Home (Landing) page
@@ -74,21 +65,21 @@ def SideBarLinks(show_home=True):
     # Show the other page navigators depending on the users' role.
     if st.session_state["authenticated"]:
 
-        # Show World Bank Link and Map Demo Link if the user is a political strategy advisor role.
-        if st.session_state["role"] == "pol_strat_advisor":
-            PolStratAdvHomeNav()
-            WorldBankVizNav()
-            MapDemoNav()
+        # Show Club President navigation if the user is an Executive
+        if st.session_state["role"] == "Executive":
+            ClubPresidentNav()
 
-        # If the user role is usaid worker, show the Api Testing page
-        if st.session_state["role"] == "usaid_worker":
-            PredictionNav()
-            ApiTestNav()
-            ClassificationNav()
+        # Show Analyst navigation if the user is an Analyst
+        if st.session_state["role"] == "Analyst":
+            AnalystNav()
 
-        # If the user is an administrator, give them access to the administrator pages
-        if st.session_state["role"] == "administrator":
-            AdminPageNav()
+        # Show Student navigation if the user is a Student
+        if st.session_state["role"] == "Student":
+            StudentNav()
+
+        # Show Coordinator navigation if the user is a Coordinator
+        if st.session_state["role"] == "Coordinator":
+            CoordinatorNav()
 
     # Always show the About page at the bottom of the list of links
     AboutPageNav()
@@ -99,4 +90,3 @@ def SideBarLinks(show_home=True):
             del st.session_state["role"]
             del st.session_state["authenticated"]
             st.switch_page("Home.py")
-

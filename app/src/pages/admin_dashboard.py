@@ -3,7 +3,7 @@ from modules.nav import SideBarLinks
 
 st.set_page_config(layout='wide')
 
-SideBarLinks('admin')
+SideBarLinks()
 
 # Authentication check
 if 'authenticated' not in st.session_state:

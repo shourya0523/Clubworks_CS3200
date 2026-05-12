@@ -43,7 +43,7 @@ st.write('### HI! As which user would you like to log in?')
 # can click to MIMIC logging in as that mock user. 
 
 
-if st.button('Act as Tyle, Club President', 
+if st.button('Act as Tyla, Club President', 
             type = 'primary', 
             use_container_width=True):
     st.session_state['authenticated'] = True
