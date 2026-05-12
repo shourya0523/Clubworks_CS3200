@@ -11,10 +11,10 @@ if 'authenticated' not in st.session_state:
     st.session_state['authenticated'] = False
 
 if not st.session_state['authenticated']:
-    st.switch_page('Home')
+    st.switch_page('Home.py')
     
 if st.session_state['role'] != 'Analyst':
-    st.switch_page('Home')
+    st.switch_page('Home.py')
 
 if 'first_name' in st.session_state:
     first_name = st.session_state['first_name']

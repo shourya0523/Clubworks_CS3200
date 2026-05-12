@@ -7,7 +7,7 @@ from modules.nav import SideBarLinks
 
 st.set_page_config(layout='wide')
 
-SideBarLinks('admin')
+SideBarLinks()
 
 # Authentication check
 if 'authenticated' not in st.session_state:
@@ -31,7 +31,7 @@ page = st.sidebar.radio("Go to...", ["System Health Dashboard", "API Health", "I
 
 # Route to appropriate page based on selection
 if page == "System Health Dashboard":
-    st.switch_page('pages/admin/system_health.py')
+    st.switch_page('pages/system_health.py')
 elif page == "API Health":
     st.switch_page('pages/12_API_Test.py')
 elif page == "Issue Tracker":
